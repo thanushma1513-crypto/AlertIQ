@@ -141,7 +141,7 @@ export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [students, setStudents] = useState(initialStudents);
   const [subjects, setSubjects] = useState(initialSubjects);
-  const [timetable, setTimetable] = useState(initialTimetable);
+  const [timetable, setTimetable] = useState(initialTimetable.map(t => ({ ...t, branch: "Cyber Security", year: "3rd Year" })));
   const [threshold, setThreshold] = useState(75);
   const [notifications, setNotifications] = useState([
     { id: 1, title: "Attendance warning", text: "Your Cloud Computing attendance is below the target.", time: "10 minutes ago", unread: true },
@@ -157,6 +157,9 @@ export default function App() {
   const [studentName, setStudentName] = useState("Aarav Kumar");
   const [studentId, setStudentId] = useState("CS2301");
   const [selectedDay, setSelectedDay] = useState("Wednesday");
+  const [facultyBranch, setFacultyBranch] = useState("Cyber Security");
+  const [facultyYear, setFacultyYear] = useState("3rd Year");
+  const [hodYear, setHodYear] = useState("3rd Year");
 
   const me = students.find(s => s.id === studentId) || students[0];
   const overall = Math.round(subjects.reduce((sum, s) => sum + s.attended, 0) / subjects.reduce((sum, s) => sum + s.conducted, 0) * 100);
@@ -230,7 +233,7 @@ export default function App() {
     <div className="brand"><div className="brand-mark"><Sparkles size={25}/></div><div><strong>AlertIQ</strong><small>ACADEMIC INTELLIGENCE</small></div></div>
     <div className="workspace-label">WORKSPACE</div>
     <nav>
-      {navItems.filter(item => item.id !== "people" || role !== "student").map(item => {
+      {navItems.filter(item => (item.id !== "people" || role !== "student") && !(role === "faculty" && ["courses", "certifications"].includes(item.id))).map(item => {
         const Icon = item.icon;
         return <button key={item.id} className={`nav-item ${page === item.id ? "active" : ""}`} onClick={() => { setPage(item.id); setMobileOpen(false); }}>
           <Icon size={18}/><span>{item.label}</span>{item.id === "alerts" && <b>{notifications.filter(n => n.unread).length}</b>}
@@ -311,14 +314,23 @@ export default function App() {
   }
 
   function HodDashboard() {
-    const branches = ["Cyber Security","Computer Science","IoT","AIML","ECE","Mechanical","Civil"];
+    const branch = "Cyber Security";
+    const branchStudents = students.filter(s => s.branch === branch && s.year === hodYear);
+    const branchAverage = branchStudents.length ? Math.round(branchStudents.reduce((sum, s) => sum + s.overall, 0) / branchStudents.length) : 0;
+    const atRisk = branchStudents.filter(s => s.overall < threshold).length;
+    const getSubjectRecord = (student, subject, index) => {
+      const shift = ((student.id.charCodeAt(student.id.length - 1) + index) % 9) - 4;
+      const attendance = Math.max(0, Math.min(100, pct(subject.attended, subject.conducted) + shift));
+      const mark = Math.max(0, Math.min(subject.midOutOf, subject.midMark + shift));
+      return { attendance, mark, outOf: subject.midOutOf };
+    };
+    const eligible = student => student.overall >= threshold && subjects.every((subject, index) => getSubjectRecord(student, subject, index).mark >= 12);
     return <>
-      <div className="welcome-row"><div><div className="eyebrow">DEPARTMENT ADMINISTRATION</div><h1>Department overview</h1><p>Monitor academic attendance and department-level activity.</p></div><button className="primary-button" onClick={()=>setPage("people")}><Users size={16}/> Manage people</button></div>
-      <div className="metric-grid"><Metric label="Total students" value="420" note="Across all years" icon={Users}/><Metric label="Department attendance" value={`${overall}%`} note="Demo aggregate" icon={Activity} tone="green"/><Metric label="Shortage-risk students" value={riskCount} note="Needs review" icon={AlertTriangle} tone="red"/><Metric label="Active faculty" value="32" note="Department team" icon={GraduationCap} tone="purple"/></div>
-      <div className="dashboard-grid"><div className="panel chart-panel"><div className="panel-head"><div><h3>Attendance trend</h3><p>Department-level sample trend</p></div></div><div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><AreaChart data={chartData}><CartesianGrid stroke="#24334a" strokeDasharray="3 3" vertical={false}/><XAxis dataKey="month" stroke="#8190a7" tickLine={false} axisLine={false}/><YAxis domain={[0,100]} stroke="#8190a7" tickLine={false} axisLine={false}/><Tooltip contentStyle={{background:"#111d30",border:"1px solid #293b56",borderRadius:12}}/><Area type="monotone" dataKey="attendance" stroke="#4b91ff" fill="#3986ff" fillOpacity={0.14}/></AreaChart></ResponsiveContainer></div></div>
-        <div className="panel"><div className="panel-head"><div><h3>Department settings</h3><p>Attendance requirement</p></div><Settings size={17}/></div><label className="field-label">Minimum attendance threshold</label><div className="threshold-control"><input type="number" min="1" max="100" value={threshold} onChange={e=>setThreshold(Math.min(100,Math.max(1,Number(e.target.value))))}/><span>%</span></div><p className="muted tiny">Changes apply to the demo attendance status calculations.</p><button className="primary-button full" onClick={()=>showToast(`Attendance threshold set to ${threshold}%.`)}>Save threshold</button></div></div>
-      <div className="panel"><div className="panel-head"><div><h3>Branch overview</h3><p>Sample department structure</p></div></div><div className="branch-grid">{branches.map((b,i)=><div className="branch-card" key={b}><div className="branch-icon"><Building2 size={18}/></div><strong>{b}</strong><small>{[72,84,68,91,78,80,75][i]}% average attendance</small><div className="progress-track"><div style={{width:`${[72,84,68,91,78,80,75][i]}%`}}/></div></div>)}</div></div>
-      <StudentTable title="All student attendance and condonation risk" list={students}/>
+      <div className="welcome-row"><div><div className="eyebrow">BRANCH HOD WORKSPACE · DEMO RECORDS</div><h1>{branch} department overview</h1><p>Review only Cyber Security students, organized by academic year.</p></div><span className="soft-pill"><ShieldCheck size={14}/> Branch access: {branch}</span></div>
+      <div className="hod-scope panel"><div><label className="field-label">HOD branch access</label><strong>{branch}</strong><small>This HOD workspace is restricted to its assigned branch.</small></div><div><label className="field-label" htmlFor="hod-year">Academic year</label><select id="hod-year" value={hodYear} onChange={e=>setHodYear(e.target.value)}>{["1st Year","2nd Year","3rd Year","4th Year"].map(y=><option key={y}>{y}</option>)}</select></div></div>
+      <div className="metric-grid"><Metric label="Students in selected year" value={branchStudents.length} note={`${branch} · ${hodYear}`} icon={Users}/><Metric label="Year average attendance" value={`${branchAverage}%`} note="Selected branch and year" icon={Activity} tone="green"/><Metric label="Below attendance threshold" value={atRisk} note={`Threshold: ${threshold}%`} icon={AlertTriangle} tone="red"/><Metric label="Eligible for semester exams" value={branchStudents.filter(eligible).length} note="Demo rule shown below" icon={GraduationCap} tone="purple"/></div>
+      <div className="panel table-panel"><div className="panel-head"><div><h3>{branch} · {hodYear} student performance</h3><p>Attendance and subject-level mid marks from sample demo records.</p></div></div><div className="table-scroll"><table className="hod-performance-table"><thead><tr><th>Student</th><th>Roll no.</th><th>Year / section</th><th>Overall attendance</th><th>Subject performance · attendance / mid mark</th><th>Semester exam eligibility</th></tr></thead><tbody>{branchStudents.map(student=><tr key={student.id}><td><strong>{student.name}</strong></td><td>{student.id}</td><td>{student.year} · {student.section}</td><td><strong>{student.overall}%</strong><Status value={student.overall} threshold={threshold}/></td><td><div className="hod-subject-list">{subjects.map((subject,index)=>{const record=getSubjectRecord(student,subject,index);return <span key={subject.code}><b>{subject.name}</b> {record.attendance}% · {record.mark}/{record.outOf}</span>})}</div></td><td><span className={`status ${eligible(student)?"safe":"danger"}`}>{eligible(student)?"Eligible":"Not eligible"}</span><small className="table-sub">{eligible(student)?"Meets demo checks":"Attendance or marks below check"}</small></td></tr>)}</tbody></table>{branchStudents.length===0&&<div className="empty-state"><Users size={26}/><strong>No sample records for {hodYear}</strong><span>This demo includes sample student records for Cyber Security · 3rd Year.</span></div>}</div></div>
+      <div className="panel info-banner"><ShieldCheck size={20}/><div><strong>Demo eligibility rule</strong><p>A student is marked eligible when overall attendance meets the configured {threshold}% threshold and each subject mid mark is at least 12/30. Your institution's official rules should replace this sample rule.</p></div></div>
     </>;
   }
 
@@ -374,13 +386,16 @@ export default function App() {
 
   function TimetablePage() {
     const days = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-    const dayRows = timetable.filter(t=>t.day===selectedDay);
     const canEdit = role==="faculty" || role==="hod";
+    const scopedBranch = role === "hod" ? "Cyber Security" : facultyBranch;
+    const scopedYear = role === "hod" ? hodYear : facultyYear;
+    const dayRows = timetable.filter(t=>t.day===selectedDay && t.branch===scopedBranch && t.year===scopedYear);
     return <>
-      <SectionTitle eyebrow="CLASS SCHEDULE" title="Class timetable" description="View the latest weekly schedule and classroom details." action={canEdit&&<button className="primary-button" onClick={()=>setModal({type:"timetable",index:null})}><Plus size={16}/> Add period</button>}/>
+      <SectionTitle eyebrow="CLASS SCHEDULE" title={role==="faculty"?"My assigned classes":"Class timetable"} description={role==="faculty"?"See and manage your classes for the selected branch, year and day.":"View the latest weekly schedule and classroom details."} action={canEdit&&<button className="primary-button" onClick={()=>setModal({type:"timetable",index:null,entry:{day:selectedDay,branch:scopedBranch,year:scopedYear}})}><Plus size={16}/> Add period</button>}/>
+      {role==="faculty"&&<div className="timetable-scope panel"><div><label className="field-label">Branch</label><select value={facultyBranch} onChange={e=>setFacultyBranch(e.target.value)}>{["Cyber Security","Computer Science","IoT","AIML","ECE","Mechanical","Civil"].map(b=><option key={b}>{b}</option>)}</select></div><div><label className="field-label">Academic year</label><select value={facultyYear} onChange={e=>setFacultyYear(e.target.value)}>{["1st Year","2nd Year","3rd Year","4th Year"].map(y=><option key={y}>{y}</option>)}</select></div><div className="scope-note"><Users size={17}/><span>Showing your classes for <strong>{scopedBranch} · {scopedYear}</strong></span></div></div>}
       <div className="day-tabs">{days.map(d=><button key={d} className={selectedDay===d?"selected":""} onClick={()=>setSelectedDay(d)}>{d.slice(0,3)}</button>)}</div>
-      <div className="panel table-panel"><div className="panel-head"><div><h3>{selectedDay} schedule</h3><p>{dayRows.length} scheduled periods</p></div>{canEdit&&<span className="soft-pill"><Pencil size={13}/> Editable by authorized staff</span>}</div>
-        {dayRows.length?dayRows.map((t,i)=><div className="timetable-row" key={i}><div className="time-block"><Clock3 size={15}/>{t.time}</div><div className="timetable-subject"><strong>{t.subject}</strong><small>{t.faculty}</small></div><div className="room-tag">{t.room}</div>{canEdit&&<div className="row-actions"><button className="icon-button" onClick={()=>setModal({type:"timetable",index:timetable.indexOf(t),entry:t})}><Pencil size={15}/></button><button className="icon-button danger-icon" onClick={()=>{setTimetable(old=>old.filter(x=>x!==t));showToast("Period deleted in this demo.");}}><Trash2 size={15}/></button></div>}</div>):<div className="empty-state"><CalendarDays size={28}/><strong>No periods scheduled</strong><span>There are no timetable entries for this day.</span></div>}
+      <div className="panel table-panel"><div className="panel-head"><div><h3>{selectedDay} · {scopedBranch} · {scopedYear}</h3><p>{dayRows.length} scheduled classes</p></div>{canEdit&&<span className="soft-pill"><Pencil size={13}/> Editable by authorized staff</span>}</div>
+        {dayRows.length?dayRows.map((t,i)=><div className="timetable-row" key={i}><div className="time-block"><Clock3 size={15}/>{t.time}</div><div className="timetable-subject"><strong>{t.subject}</strong><small>{t.faculty} · {t.branch} · {t.year}</small></div><div className="room-tag">{t.room}</div>{canEdit&&<div className="row-actions"><button className="icon-button" onClick={()=>setModal({type:"timetable",index:timetable.indexOf(t),entry:t})}><Pencil size={15}/></button><button className="icon-button danger-icon" onClick={()=>{setTimetable(old=>old.filter(x=>x!==t));showToast("Period deleted in this demo.");}}><Trash2 size={15}/></button></div>}</div>):<div className="empty-state"><CalendarDays size={28}/><strong>No classes scheduled for this selection</strong><span>Choose a different day, branch or year, or add a timetable period.</span></div>}
       </div>
       {!canEdit&&<div className="info-banner panel"><Bell size={19}/><div><strong>Timetable updates</strong><p>Faculty and HODs manage schedule changes. Students can view the latest published timetable here.</p></div></div>}
     </>;
@@ -424,7 +439,7 @@ export default function App() {
 }
 
 function TimetableModal({entry,onClose,onSave}) {
-  const [form,setForm]=useState(entry||{day:"Monday",time:"09:00 – 10:00",subject:"",faculty:"",room:""});
+  const [form,setForm]=useState({day:"Monday",time:"09:00 – 10:00",subject:"",faculty:"",room:"",branch:"Cyber Security",year:"3rd Year",...entry});
   const change=(key,value)=>setForm(f=>({...f,[key]:value}));
   return <Modal title={entry?"Edit timetable period":"Add timetable period"} onClose={onClose}><div className="form-grid">
     <label>Day<select value={form.day} onChange={e=>change("day",e.target.value)}>{["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"].map(d=><option key={d}>{d}</option>)}</select></label>
@@ -432,6 +447,8 @@ function TimetableModal({entry,onClose,onSave}) {
     <label className="span-two">Subject<input value={form.subject} onChange={e=>change("subject",e.target.value)} placeholder="Enter subject name"/></label>
     <label>Faculty<input value={form.faculty} onChange={e=>change("faculty",e.target.value)} placeholder="Faculty name"/></label>
     <label>Room<input value={form.room} onChange={e=>change("room",e.target.value)} placeholder="Room / Lab"/></label>
+    <label>Branch<select value={form.branch||"Cyber Security"} onChange={e=>change("branch",e.target.value)}>{["Cyber Security","Computer Science","IoT","AIML","ECE","Mechanical","Civil"].map(b=><option key={b}>{b}</option>)}</select></label>
+    <label>Academic year<select value={form.year||"3rd Year"} onChange={e=>change("year",e.target.value)}>{["1st Year","2nd Year","3rd Year","4th Year"].map(y=><option key={y}>{y}</option>)}</select></label>
   </div><div className="modal-actions"><button className="outline-button" onClick={onClose}>Cancel</button><button className="primary-button" onClick={()=>onSave(form)}>Save timetable</button></div></Modal>;
 }
 function CertificateModal({onClose,onSave}) {
