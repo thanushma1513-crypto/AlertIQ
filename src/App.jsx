@@ -266,7 +266,7 @@ export default function App() {
   </header>;
 
   const Sidebar = () => <aside className={`sidebar ${mobileOpen ? "open" : ""}`}>
-    <div className="brand"><div className="brand-mark"><Sparkles size={25}/></div><div><strong>AlertIQ</strong><small>ACADEMIC INTELLIGENCE</small></div></div>
+    <div className="brand"><img className="brand-logo" src={`${import.meta.env.BASE_URL}alertiq-logo-source.png`} alt="AlertIQ — Stay Informed. Stay Ahead." /></div>
     <div className="workspace-label">WORKSPACE</div>
     <nav>
       {navItems.filter(item => (item.id !== "people" || role !== "student") && !(["faculty", "hod"].includes(role) && ["courses", "certifications", "people"].includes(item.id))).map(item => {
@@ -516,5 +516,6 @@ function MidMarkModal({subject,onClose,onSave}) {
   const [mark,setMark]=useState(subject?.midMark??0);
   return <Modal title={`Post ${subject?.name} mid mark`} onClose={onClose}><p className="modal-intro">Enter the sample student's score out of {subject?.midOutOf}.</p><label className="field-label">Mid-term score<input type="number" min="0" max={subject?.midOutOf} value={mark} onChange={e=>setMark(e.target.value)}/></label><div className="modal-actions"><button className="outline-button" onClick={onClose}>Cancel</button><button className="primary-button" onClick={()=>Number(mark)>=0&&Number(mark)<=subject?.midOutOf&&onSave(mark)}>Publish marks</button></div></Modal>;
 }
+
 
 
