@@ -169,6 +169,7 @@ function Modal({ title, onClose, children }) {
 
 export default function App() {
   const [role, setRole] = useState("student");
+  const [signedIn, setSignedIn] = useState(false);
   const [page, setPage] = useState("dashboard");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [students, setStudents] = useState(initialStudents);
@@ -261,12 +262,12 @@ export default function App() {
     <div className="breadcrumb">Workspace <span>/</span> {pageTitle}</div>
     <div className="top-actions">
       <button className="icon-button notification-button" onClick={() => setPage("alerts")} aria-label="Notifications"><Bell size={19}/>{notifications.some(n => n.unread) && <i/>}</button>
-      <div className="profile-chip"><div className="avatar">{role === "student" ? "AK" : role === "faculty" ? "PK" : role === "mentor" ? "MM" : "HD"}</div><div><strong>{role === "student" ? studentName : role === "faculty" ? "Prof. Kiran" : role === "mentor" ? "Dr. Meera" : "HOD Account"}</strong><small>{roleLabel}</small></div><ChevronDown size={15}/></div>
+      <div className="profile-chip"><div className="avatar">{role === "student" ? "AK" : role === "faculty" ? "PK" : role === "mentor" ? "MM" : "HD"}</div><div><strong>{role === "student" ? studentName : role === "faculty" ? "Prof. Kiran" : role === "mentor" ? "Dr. Meera" : "HOD Account"}</strong><small>{roleLabel}</small></div></div><button className="logout-button" onClick={()=>setSignedIn(false)}><LogOut size={15}/> Log out</button>
     </div>
   </header>;
 
   const Sidebar = () => <aside className={`sidebar ${mobileOpen ? "open" : ""}`}>
-    <div className="brand"><img className="brand-logo" src={`${import.meta.env.BASE_URL}alertiq-logo-source.png`} alt="AlertIQ — Stay Informed. Stay Ahead." /></div>
+    <div className="brand"><img className="brand-logo" src={`${import.meta.env.BASE_URL}alertiq-logo.jpg`} alt="AlertIQ — Stay Informed. Stay Ahead." /></div>
     <div className="workspace-label">WORKSPACE</div>
     <nav>
       {navItems.filter(item => (item.id !== "people" || role !== "student") && !(["faculty", "hod"].includes(role) && ["courses", "certifications", "people"].includes(item.id))).map(item => {
@@ -465,8 +466,8 @@ export default function App() {
     setModal({type:"attendance"});
   }
 
+  if (!signedIn) return <LoginPage selectedRole={role} onRoleChange={setRole} onLogin={()=>{setPage("dashboard");setSignedIn(true);}} />;
   return <div className="app-shell"><Sidebar/><main className="main-area"><Header/><div className="content">
-    <div className="role-switcher"><span><ShieldCheck size={15}/> DEMO LOGIN</span><label>Open workspace as</label><select value={role} onChange={e=>{setRole(e.target.value);setPage("dashboard");}}>{Object.entries(roleNames).map(([k,v])=><option value={k} key={k}>{v}</option>)}</select><span className="demo-note">Choose Student, Faculty, Mentor or HOD · no real sign-in is connected</span></div>
     {page==="dashboard"?<Dashboard/>:page==="attendance"?<AttendancePage/>:page==="midmarks"?<MidMarksPage/>:page==="alerts"?<AlertsPage/>:page==="courses"?<CoursesPage/>:page==="timetable"?<TimetablePage/>:page==="certifications"?<CertificationsPage/>:<PeoplePage/>}
     <footer className="footer">© 2026 AlertIQ <span>·</span> Smart Academic Intelligence <span>·</span> Frontend demonstration</footer>
   </div></main>
@@ -477,6 +478,15 @@ export default function App() {
   {modal?.type==="live-session"&&<LiveSessionModal subjects={subjects} students={students} onClose={()=>setModal(null)} onSave={saveLiveSession}/>}
   {modal?.type==="midmarks"&&<MidMarkModal subject={facultyRecords.find(s=>s.code===modal.code)} onClose={()=>setModal(null)} onSave={mark=>saveMidMark(modal.code,mark)}/>}
   </div>;
+}
+
+function LoginPage({selectedRole,onRoleChange,onLogin}) {
+  const options = [
+    { id:"student", title:"Student", detail:"Attendance, marks and alerts", icon:GraduationCap, tint:"blue" },
+    { id:"faculty", title:"Faculty", detail:"Live attendance and assessments", icon:Users, tint:"pink" },
+    { id:"hod", title:"HOD", detail:"Department performance overview", icon:Building2, tint:"violet" }
+  ];
+  return <main className="login-page"><div className="login-glow login-glow-blue"/><div className="login-glow login-glow-pink"/><section className="login-shell"><div className="login-brand-panel"><img className="login-logo" src={`${import.meta.env.BASE_URL}alertiq-logo.jpg`} alt="AlertIQ — Stay Informed. Stay Ahead."/><div className="login-brand-copy"><span className="login-eyebrow">SMART ACADEMIC INTELLIGENCE</span><h1>Stay informed.<br/><em>Stay ahead.</em></h1><p>One clear view of attendance, academic progress and the next step forward.</p><div className="login-orbit orbit-one"/><div className="login-orbit orbit-two"/><div className="login-mini-stat"><span className="mini-stat-dot"/> Academic insights, in real time</div></div></div><div className="login-form-panel"><div className="login-form-heading"><span className="login-kicker">WELCOME TO ALERTIQ</span><h2>Choose your workspace</h2><p>Select your role to open the matching demo dashboard.</p></div><div className="role-cards">{options.map(o=>{const Icon=o.icon;return <button key={o.id} className={`role-card ${selectedRole===o.id?"selected":""}`} onClick={()=>onRoleChange(o.id)}><span className={`role-card-icon ${o.tint}`}><Icon size={20}/></span><span className="role-card-copy"><strong>{o.title}</strong><small>{o.detail}</small></span><span className="role-check">✓</span></button>;})}</div><button className="login-continue" onClick={onLogin}>Continue to {selectedRole === "hod" ? "HOD" : roleNames[selectedRole]} workspace <span>→</span></button><div className="login-demo-hint"><ShieldCheck size={15}/><span>Demo access · no password or real sign-in is connected</span></div><div className="login-footer">© 2026 AlertIQ <span>·</span> Smart academic insights</div></div></section></main>;
 }
 
 function TimetableModal({entry,onClose,onSave}) {
