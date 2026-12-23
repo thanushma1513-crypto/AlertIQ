@@ -50,11 +50,11 @@ const initialTimetable = [
 ];
 
 const facultyAssignments = [
-  { branch: "Cyber Security", year: "3rd Year", name: "Network Security", code: "CS301", attended: 18, conducted: 22, midMark: 26, midOutOf: 30 },
-  { branch: "Cyber Security", year: "3rd Year", name: "Digital Forensics", code: "CS304", attended: 12, conducted: 18, midMark: 25, midOutOf: 30 },
-  { branch: "Cyber Security", year: "4th Year", name: "Security Operations", code: "CS401", attended: 16, conducted: 20, midMark: 24, midOutOf: 30 },
-  { branch: "Computer Science", year: "2nd Year", name: "Secure Programming", code: "CS220", attended: 18, conducted: 20, midMark: 27, midOutOf: 30 },
-  { branch: "Computer Science", year: "4th Year", name: "Network Defense", code: "CS440", attended: 15, conducted: 20, midMark: 24, midOutOf: 30 }
+  { branch: "Cyber Security", year: "3rd Year", name: "Network Security", code: "CS301", faculty: "Prof. Kiran", attended: 18, conducted: 22, midMark: 26, midOutOf: 30 },
+  { branch: "Cyber Security", year: "3rd Year", name: "Digital Forensics", code: "CS304", faculty: "Prof. Kiran", attended: 12, conducted: 18, midMark: 25, midOutOf: 30 },
+  { branch: "Cyber Security", year: "4th Year", name: "Security Operations", code: "CS401", faculty: "Prof. Kiran", attended: 16, conducted: 20, midMark: 24, midOutOf: 30 },
+  { branch: "Computer Science", year: "2nd Year", name: "Secure Programming", code: "CS220", faculty: "Prof. Kiran", attended: 18, conducted: 20, midMark: 27, midOutOf: 30 },
+  { branch: "Computer Science", year: "4th Year", name: "Network Defense", code: "CS440", faculty: "Prof. Kiran", attended: 15, conducted: 20, midMark: 24, midOutOf: 30 }
 ];
 const hodSubjectsByYear = {
   "1st Year": [{name:"Cyber Safety",code:"CS101",attended:18,conducted:20,midMark:24,midOutOf:30},{name:"Python Foundations",code:"CS102",attended:16,conducted:20,midMark:22,midOutOf:30},{name:"Digital Systems",code:"CS103",attended:19,conducted:22,midMark:25,midOutOf:30}],
@@ -516,4 +516,5 @@ function MidMarkModal({subject,onClose,onSave}) {
   const [mark,setMark]=useState(subject?.midMark??0);
   return <Modal title={`Post ${subject?.name} mid mark`} onClose={onClose}><p className="modal-intro">Enter the sample student's score out of {subject?.midOutOf}.</p><label className="field-label">Mid-term score<input type="number" min="0" max={subject?.midOutOf} value={mark} onChange={e=>setMark(e.target.value)}/></label><div className="modal-actions"><button className="outline-button" onClick={onClose}>Cancel</button><button className="primary-button" onClick={()=>Number(mark)>=0&&Number(mark)<=subject?.midOutOf&&onSave(mark)}>Publish marks</button></div></Modal>;
 }
+
 
