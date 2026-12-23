@@ -1,0 +1,131 @@
+:root {
+  color-scheme: light;
+  font-family: "DM Sans", sans-serif;
+  color: #1d2b45;
+  background: #f4f7fc;
+  --bg: #f4f7fc;
+  --panel: #ffffff;
+  --panel2: #f7f9fd;
+  --line: #e4eaf3;
+  --muted: #63718a;
+  --blue: #3867e8;
+  --cyan: #09a9bd;
+}
+body { color: #1d2b45; background: radial-gradient(circle at 78% -10%, #e8efff 0, transparent 32%), #f4f7fc; }
+.sidebar { background: #fff; border-right-color: #e5eaf2; box-shadow: 5px 0 24px #253b6010; }
+.brand { padding-bottom: 31px; }
+.brand-mark { width: 48px; height: 48px; border-radius: 15px; background: linear-gradient(135deg,#5865f2 0%,#a342d2 48%,#13b9bd 100%); box-shadow: 0 9px 24px #6246d533; }
+.brand strong { color: #18233a; font-size: 25px; letter-spacing: -.9px; }
+.brand small { color: #8290a6; }
+.workspace-label { color: #8a95a8; }
+.nav-item { color: #65728a; }
+.nav-item:hover { color: #25334d; background: #f3f6fb; }
+.nav-item.active { color: #3156c7; background: linear-gradient(90deg,#eef2ff,#f5f4ff); box-shadow: inset 3px 0 #6b55e9; }
+.nav-item b { background: #fff0e7; color: #d3742b; }
+.sidebar-foot { border-top-color: #edf0f5; }
+.mini-avatar,.avatar,.tiny-avatar { background: #edf1ff; color: #4c58c8; }
+.sidebar-foot small,.metric-note,.muted,.demo-note { color: #77849a; }
+.help-card { background: linear-gradient(145deg,#f3f5ff,#f0fbfc); border-color: #e3e7f4; }
+.help-card strong { color: #26344e; }
+.help-card p { color: #68758a; }
+.help-card button { color: #4b5ed5; }
+.main-area { color: #22314b; }
+.topbar { background: #ffffffed; border-bottom-color: #e6ebf3; box-shadow: 0 4px 16px #253b6008; }
+.breadcrumb { color: #63718a; }
+.breadcrumb span { color: #a7b0c0; }
+.profile-chip strong { color: #1f2c45; }
+.profile-chip small { color: #76839a; }
+.content { color: #25324a; }
+.role-switcher { padding: 11px 14px; border: 1px solid #e4eaf3; background: #fff; border-radius: 11px; box-shadow: 0 4px 16px #253b6008; color: #607089; }
+.role-switcher>span:first-child { color: #5362d7; }
+.role-switcher label { color: #34435e; font-weight: 700; }
+.eyebrow { color: #5367d8; }
+.welcome-row h1,.section-heading h2 { color: #18243c; }
+.welcome-row p,.section-heading p { color: #68758b; }
+.metric-card,.panel { color: #26344c; background: #fff; border-color: #e5eaf2; box-shadow: 0 6px 22px #203b6509; }
+.metric-label { color: #66748a; }
+.metric-value { color: #192641; }
+.metric-note { color: #76839a; }
+.metric-icon.blue { color: #4b66d7; background: #edf1ff; }
+.metric-icon.green { color: #178c73; background: #e5f7f1; }
+.metric-icon.orange { color: #be761e; background: #fff4e2; }
+.metric-icon.red { color: #cc5261; background: #fff0f2; }
+.metric-icon.purple { color: #8052bd; background: #f5edff; }
+.panel-head h3,.course-body h3,.certificate-details strong { color: #1e2b44; }
+.panel-head p,.subject-info small,.schedule-item small,.timetable-subject small,.certificate-details small { color: #748198; }
+.soft-pill { background: #eef3ff; color: #4767c7; }
+.chart-wrap { color: #64728a; }
+.attendance-ring:before { background: #fff; }
+.attendance-ring strong { color: #1d2a43; }
+.attendance-ring small,.ring-caption { color: #6b7890; }
+.status.safe { color: #147a61; background: #e2f6ef; }
+.status.warning { color: #a7650a; background: #fff2d8; }
+.status.critical { color: #b53e4e; background: #ffeaed; }
+.insight-note { color: #64738b; border-top-color: #e9edf4; }
+.subject-dot { background: #eef2ff; color: #5866ca; }
+.progress-track { background: #e9edf4; }
+.time-box { color: #405fc4; background: #eef2ff; }
+th { color: #68758b; border-bottom-color: #e7ebf2; }
+td { color: #56647b; border-bottom-color: #edf0f5; }
+td strong { color: #1f2d45; }
+.tiny-avatar { background: #eef2ff; color: #5362c8; }
+.search-box { background: #fff; border-color: #e0e6ef; color: #6d7a91; }
+.search-box input { color: #22314b; }
+.alert-summary { background: linear-gradient(110deg,#fff6e8,#fffaf1); border-color: #f1ddbd; color: #9a6417; }
+.alert-big { color: #b46c17; }
+.alert-summary strong { color: #4a3820; }
+.alert-summary p { color: #866f52; }
+.alert-symbol.danger { background: #ffeaed; color: #c54a5a; }
+.alert-symbol.ok { background: #e4f7f0; color: #168667; }
+.alert-content p { color: #59677e; }
+.notification-row { border-bottom-color: #edf0f5; }
+.notification-row.unread { background: #f1f5ff; }
+.notification-icon { background: #edf2ff; color: #5169ce; }
+input,select { background: #fff; border-color: #dbe3ee; color: #25324a; }
+input::placeholder { color: #98a3b5; }
+.course-card,.certificate-card { background: #fff; border-color: #e4eaf2; }
+.course-art { color: #fff; }
+.course-tags span { color: #405ec5; background: #eef2ff; }
+.course-body p { color: #67758c; }
+.course-body small { color: #748198; }
+.outline-button { background: #fff; border-color: #d9e1ee; color: #40517a; }
+.outline-button:hover { border-color: #7771dc; color: #4d55c8; }
+.day-tabs button { border-color: #dfe5ef; background: #fff; color: #61708a; }
+.day-tabs button.selected { background: #5668df; border-color: #5668df; color: #fff; }
+.room-tag { color: #50617c; background: #f0f3f8; }
+.empty-state { color: #77849a; }
+.empty-state strong { color: #35435d; }
+.info-banner { color: #5268ce; }
+.info-banner strong { color: #273650; }
+.info-banner p { color: #68758b; }
+.empty-art { background: #eef1ff; color: #5b68d1; }
+.certificate-preview { background: linear-gradient(135deg,#eef1ff,#f0faff); color: #5c68d0; }
+.branch-card { background: #f8faff; border-color: #e3eaf4; }
+.branch-card strong { color: #2c3a54; }
+.branch-card small { color: #718099; }
+.branch-icon { color: #5b6dd4; }
+.quick-actions button { color: #43516c; background: #f8faff; border-color: #e2e8f1; }
+.quick-actions button svg,.quick-actions button span { color: #566ad4; }
+.modal-backdrop { background: #1c2b4680; }
+.modal { background: #fff; border-color: #e2e8f0; color: #25324a; box-shadow: 0 25px 90px #16264430; }
+.modal-head h3 { color: #1e2b44; }
+.form-grid label { color: #59677e; }
+.upload-field { border-color: #cbd7e7; color: #5268cf !important; }
+.upload-field strong { color: #2a3954; }
+.upload-field small { color: #76839a; }
+.footer { color: #79869b; }
+.footer span { color: #b5bdca; }
+.toast { background: #e5f7f1; border-color: #a9dfcd; color: #176d57; box-shadow: 0 12px 30px #22324a16; }
+.welcome-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.sample-note { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 10px 13px; color: #625098; background: #f6f1ff; border: 1px solid #e8defb; border-radius: 9px; font-size: 11px; }
+.modal-intro { color: #66748a; font-size: 12px; line-height: 1.5; margin: -4px 0 15px; }
+.live-roster { display: grid; gap: 5px; max-height: 270px; overflow: auto; margin-top: 15px; }
+.roster-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 11px; border: 1px solid #e9edf4; border-radius: 8px; background: #fbfcff; }
+.roster-row strong,.roster-row small { display: block; }
+.roster-row strong { color: #273650; font-size: 11px; }
+.roster-row small { color: #79869b; font-size: 9px; margin-top: 3px; }
+.attendance-toggle { display: inline-flex; align-items: center; gap: 7px; color: #a34a53; font-size: 10px; font-weight: 700; }
+.attendance-toggle.checked { color: #168667; }
+.attendance-toggle input { width: 16px; height: 16px; accent-color: #19a47f; }
+@media(max-width:760px) { .welcome-actions { width: 100%; } .welcome-actions>* { flex: 1 1 auto; } }
+
