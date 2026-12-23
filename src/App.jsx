@@ -15,7 +15,13 @@ const initialStudents = [
   { id: "CS2302", name: "Diya Reddy", branch: "Cyber Security", year: "3rd Year", section: "A", mentor: "Dr. Meera", overall: 88, attended: 88, conducted: 100 },
   { id: "CS2303", name: "Rahul Varma", branch: "Cyber Security", year: "3rd Year", section: "A", mentor: "Dr. Meera", overall: 79, attended: 79, conducted: 100 },
   { id: "CS2304", name: "Ananya Sri", branch: "Cyber Security", year: "3rd Year", section: "A", mentor: "Prof. Kiran", overall: 65, attended: 65, conducted: 100 },
-  { id: "CS2305", name: "Vikram Teja", branch: "Cyber Security", year: "3rd Year", section: "B", mentor: "Prof. Kiran", overall: 93, attended: 93, conducted: 100 }
+  { id: "CS2305", name: "Vikram Teja", branch: "Cyber Security", year: "3rd Year", section: "B", mentor: "Prof. Kiran", overall: 93, attended: 93, conducted: 100 },
+  { id: "CS2501", name: "Sana Ali", branch: "Cyber Security", year: "1st Year", section: "A", mentor: "Dr. Meera", overall: 86, attended: 86, conducted: 100 },
+  { id: "CS2502", name: "Arjun Das", branch: "Cyber Security", year: "1st Year", section: "B", mentor: "Prof. Kiran", overall: 71, attended: 71, conducted: 100 },
+  { id: "CS2401", name: "Nisha Rao", branch: "Cyber Security", year: "2nd Year", section: "A", mentor: "Dr. Meera", overall: 82, attended: 82, conducted: 100 },
+  { id: "CS2402", name: "Karthik Dev", branch: "Cyber Security", year: "2nd Year", section: "B", mentor: "Prof. Kiran", overall: 68, attended: 68, conducted: 100 },
+  { id: "CS2201", name: "Maya Joseph", branch: "Cyber Security", year: "4th Year", section: "A", mentor: "Dr. Meera", overall: 91, attended: 91, conducted: 100 },
+  { id: "CS2202", name: "Rohan Iyer", branch: "Cyber Security", year: "4th Year", section: "B", mentor: "Prof. Kiran", overall: 76, attended: 76, conducted: 100 }
 ];
 
 const initialSubjects = [
@@ -37,8 +43,24 @@ const initialTimetable = [
   { day: "Wednesday", time: "11:30 – 12:30", subject: "Digital Forensics", faculty: "Prof. Kiran", room: "Lab 1" },
   { day: "Wednesday", time: "13:30 – 14:30", subject: "Cloud Computing", faculty: "Mr. Arjun", room: "Room 204" },
   { day: "Thursday", time: "10:00 – 11:00", subject: "Cloud Computing", faculty: "Mr. Arjun", room: "Room 204" },
-  { day: "Friday", time: "11:15 – 12:15", subject: "Digital Forensics", faculty: "Prof. Kiran", room: "Lab 1" }
+  { day: "Friday", time: "11:15 – 12:15", subject: "Digital Forensics", faculty: "Prof. Kiran", room: "Lab 1" },
+  { day: "Thursday", time: "09:00 – 10:00", subject: "Security Operations", faculty: "Prof. Kiran", room: "Lab 2", branch: "Cyber Security", year: "4th Year" },
+  { day: "Tuesday", time: "13:30 – 14:30", subject: "Secure Programming", faculty: "Prof. Kiran", room: "Room 305", branch: "Computer Science", year: "2nd Year" },
+  { day: "Friday", time: "10:00 – 11:00", subject: "Network Defense", faculty: "Prof. Kiran", room: "Lab 2", branch: "Computer Science", year: "4th Year" }
 ];
+
+const facultyAssignments = [
+  { branch: "Cyber Security", year: "3rd Year", name: "Network Security", code: "CS301", attended: 18, conducted: 22, midMark: 26, midOutOf: 30 },
+  { branch: "Cyber Security", year: "3rd Year", name: "Digital Forensics", code: "CS304", attended: 12, conducted: 18, midMark: 25, midOutOf: 30 },
+  { branch: "Cyber Security", year: "4th Year", name: "Security Operations", code: "CS401", attended: 16, conducted: 20, midMark: 24, midOutOf: 30 },
+  { branch: "Computer Science", year: "2nd Year", name: "Secure Programming", code: "CS220", attended: 18, conducted: 20, midMark: 27, midOutOf: 30 },
+  { branch: "Computer Science", year: "4th Year", name: "Network Defense", code: "CS440", attended: 15, conducted: 20, midMark: 24, midOutOf: 30 }
+];
+const hodSubjectsByYear = {
+  "1st Year": [{name:"Cyber Safety",code:"CS101",attended:18,conducted:20,midMark:24,midOutOf:30},{name:"Python Foundations",code:"CS102",attended:16,conducted:20,midMark:22,midOutOf:30},{name:"Digital Systems",code:"CS103",attended:19,conducted:22,midMark:25,midOutOf:30}],
+  "2nd Year": [{name:"Secure Programming",code:"CS201",attended:18,conducted:21,midMark:25,midOutOf:30},{name:"Network Fundamentals",code:"CS202",attended:17,conducted:20,midMark:23,midOutOf:30},{name:"Operating Systems",code:"CS203",attended:16,conducted:20,midMark:21,midOutOf:30}],
+  "4th Year": [{name:"Security Operations",code:"CS401",attended:18,conducted:20,midMark:26,midOutOf:30},{name:"Cloud Defense",code:"CS402",attended:16,conducted:20,midMark:23,midOutOf:30},{name:"Incident Response",code:"CS403",attended:19,conducted:22,midMark:27,midOutOf:30}]
+};
 
 const coursesByBranch = {
   "Cyber Security": [
@@ -95,9 +117,19 @@ const roleNames = {
 };
 
 const sampleCertificates = [
-  { id: "sample-cisco", title: "Introduction to Cybersecurity", issuer: "Cisco Networking Academy", date: "2026-10-15", status: "Verified", sample: true },
-  { id: "sample-python", title: "Python Essentials 1", issuer: "Cisco Networking Academy", date: "2026-11-02", status: "Verified", sample: true },
-  { id: "sample-workshop", title: "Digital Forensics Workshop", issuer: "AlertIQ Student Demo", date: "2026-11-21", status: "Pending review", sample: true }
+  { id: "sample-cisco", studentId: "CS2301", title: "Introduction to Cybersecurity", issuer: "Cisco Networking Academy", date: "2026-10-15", status: "Verified", sample: true },
+  { id: "sample-python", studentId: "CS2301", title: "Python Essentials 1", issuer: "Cisco Networking Academy", date: "2026-11-02", status: "Verified", sample: true },
+  { id: "sample-workshop", studentId: "CS2301", title: "Digital Forensics Workshop", issuer: "AlertIQ Student Demo", date: "2026-11-21", status: "Pending review", sample: true },
+  { id: "sample-netsec", studentId: "CS2302", title: "Network Security Basics", issuer: "Cisco Networking Academy", date: "2026-09-14", status: "Verified", sample: true },
+  { id: "sample-cs-sec", studentId: "CS2302", title: "Cybersecurity Essentials", issuer: "Cisco Networking Academy", date: "2026-10-08", status: "Verified", sample: true },
+  { id: "sample-rahul", studentId: "CS2303", title: "Python for Security", issuer: "AlertIQ Student Demo", date: "2026-11-10", status: "Pending review", sample: true },
+  { id: "sample-vikram-a", studentId: "CS2305", title: "Ethical Hacking Foundations", issuer: "Cisco Networking Academy", date: "2026-08-12", status: "Verified", sample: true },
+  { id: "sample-vikram-b", studentId: "CS2305", title: "Incident Response Workshop", issuer: "AlertIQ Student Demo", date: "2026-09-20", status: "Verified", sample: true },
+  { id: "sample-vikram-c", studentId: "CS2305", title: "Linux Essentials", issuer: "Cisco Networking Academy", date: "2026-10-16", status: "Verified", sample: true },
+  { id: "sample-vikram-d", studentId: "CS2305", title: "Threat Intelligence", issuer: "AlertIQ Student Demo", date: "2026-11-24", status: "Pending review", sample: true },
+  { id: "sample-year1", studentId: "CS2501", title: "Cyber Safety Fundamentals", issuer: "AlertIQ Student Demo", date: "2026-11-04", status: "Verified", sample: true },
+  { id: "sample-year2", studentId: "CS2401", title: "Secure Coding Basics", issuer: "Cisco Networking Academy", date: "2026-10-22", status: "Verified", sample: true },
+  { id: "sample-year4", studentId: "CS2201", title: "Cloud Security Practitioner", issuer: "AlertIQ Student Demo", date: "2026-11-17", status: "Verified", sample: true }
 ];
 
 function pct(a, b) { return b ? Math.round((a / b) * 100) : 0; }
@@ -141,7 +173,8 @@ export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [students, setStudents] = useState(initialStudents);
   const [subjects, setSubjects] = useState(initialSubjects);
-  const [timetable, setTimetable] = useState(initialTimetable.map(t => ({ ...t, branch: "Cyber Security", year: "3rd Year" })));
+  const [facultyRecords, setFacultyRecords] = useState(facultyAssignments);
+  const [timetable, setTimetable] = useState(initialTimetable.map(t => ({ ...t, branch: t.branch || "Cyber Security", year: t.year || "3rd Year" })));
   const [threshold, setThreshold] = useState(75);
   const [notifications, setNotifications] = useState([
     { id: 1, title: "Attendance warning", text: "Your Cloud Computing attendance is below the target.", time: "10 minutes ago", unread: true },
@@ -159,6 +192,7 @@ export default function App() {
   const [selectedDay, setSelectedDay] = useState("Wednesday");
   const [facultyBranch, setFacultyBranch] = useState("Cyber Security");
   const [facultyYear, setFacultyYear] = useState("3rd Year");
+  const [facultyName] = useState("Prof. Kiran");
   const [hodYear, setHodYear] = useState("3rd Year");
 
   const me = students.find(s => s.id === studentId) || students[0];
@@ -199,9 +233,11 @@ export default function App() {
     setModal(null);
     showToast("Live class attendance posted in this demo.");
   }
-  function saveMidMark(index, mark) {
-    setSubjects(old => old.map((s, i) => i === index ? { ...s, midMark: Number(mark) } : s));
-    addNotification("Mid marks updated", `${subjects[index].name} marks were updated by faculty.`);
+  function saveMidMark(code, mark) {
+    const selected = facultyRecords.find(s => s.code === code);
+    setFacultyRecords(old => old.map(s => s.code === code ? { ...s, midMark: Number(mark) } : s));
+    setSubjects(old => old.map(s => s.code === code ? { ...s, midMark: Number(mark) } : s));
+    addNotification("Mid marks updated", `${selected?.name || code} marks were updated by faculty.`);
     setModal(null);
     showToast("Mid marks posted in this demo.");
   }
@@ -215,7 +251,7 @@ export default function App() {
   function addCertificate(file, title, issuer, date) {
     if (!file || !title) return showToast("Choose a file and enter a certificate title.");
     const url = URL.createObjectURL(file);
-    setCertificates(old => [...old, { id: Date.now(), title, issuer, date, fileName: file.name, url, status: "Pending review" }]);
+    setCertificates(old => [...old, { id: Date.now(), studentId, title, issuer, date, fileName: file.name, url, status: "Pending review" }]);
     setModal(null);
     showToast("Certificate added for this session.");
   }
@@ -233,7 +269,7 @@ export default function App() {
     <div className="brand"><div className="brand-mark"><Sparkles size={25}/></div><div><strong>AlertIQ</strong><small>ACADEMIC INTELLIGENCE</small></div></div>
     <div className="workspace-label">WORKSPACE</div>
     <nav>
-      {navItems.filter(item => (item.id !== "people" || role !== "student") && !(role === "faculty" && ["courses", "certifications"].includes(item.id))).map(item => {
+      {navItems.filter(item => (item.id !== "people" || role !== "student") && !(["faculty", "hod"].includes(role) && ["courses", "certifications", "people"].includes(item.id))).map(item => {
         const Icon = item.icon;
         return <button key={item.id} className={`nav-item ${page === item.id ? "active" : ""}`} onClick={() => { setPage(item.id); setMobileOpen(false); }}>
           <Icon size={18}/><span>{item.label}</span>{item.id === "alerts" && <b>{notifications.filter(n => n.unread).length}</b>}
@@ -318,24 +354,26 @@ export default function App() {
     const branchStudents = students.filter(s => s.branch === branch && s.year === hodYear);
     const branchAverage = branchStudents.length ? Math.round(branchStudents.reduce((sum, s) => sum + s.overall, 0) / branchStudents.length) : 0;
     const atRisk = branchStudents.filter(s => s.overall < threshold).length;
+    const yearSubjects = hodYear === "3rd Year" ? subjects : hodSubjectsByYear[hodYear];
     const getSubjectRecord = (student, subject, index) => {
       const shift = ((student.id.charCodeAt(student.id.length - 1) + index) % 9) - 4;
       const attendance = Math.max(0, Math.min(100, pct(subject.attended, subject.conducted) + shift));
       const mark = Math.max(0, Math.min(subject.midOutOf, subject.midMark + shift));
       return { attendance, mark, outOf: subject.midOutOf };
     };
-    const eligible = student => student.overall >= threshold && subjects.every((subject, index) => getSubjectRecord(student, subject, index).mark >= 12);
+    const eligible = student => student.overall >= threshold && yearSubjects.every((subject, index) => getSubjectRecord(student, subject, index).mark >= 12);
+    const studentCertificates = student => certificates.filter(c => c.studentId === student.id);
     return <>
       <div className="welcome-row"><div><div className="eyebrow">BRANCH HOD WORKSPACE · DEMO RECORDS</div><h1>{branch} department overview</h1><p>Review only Cyber Security students, organized by academic year.</p></div><span className="soft-pill"><ShieldCheck size={14}/> Branch access: {branch}</span></div>
       <div className="hod-scope panel"><div><label className="field-label">HOD branch access</label><strong>{branch}</strong><small>This HOD workspace is restricted to its assigned branch.</small></div><div><label className="field-label" htmlFor="hod-year">Academic year</label><select id="hod-year" value={hodYear} onChange={e=>setHodYear(e.target.value)}>{["1st Year","2nd Year","3rd Year","4th Year"].map(y=><option key={y}>{y}</option>)}</select></div></div>
       <div className="metric-grid"><Metric label="Students in selected year" value={branchStudents.length} note={`${branch} · ${hodYear}`} icon={Users}/><Metric label="Year average attendance" value={`${branchAverage}%`} note="Selected branch and year" icon={Activity} tone="green"/><Metric label="Below attendance threshold" value={atRisk} note={`Threshold: ${threshold}%`} icon={AlertTriangle} tone="red"/><Metric label="Eligible for semester exams" value={branchStudents.filter(eligible).length} note="Demo rule shown below" icon={GraduationCap} tone="purple"/></div>
-      <div className="panel table-panel"><div className="panel-head"><div><h3>{branch} · {hodYear} student performance</h3><p>Attendance and subject-level mid marks from sample demo records.</p></div></div><div className="table-scroll"><table className="hod-performance-table"><thead><tr><th>Student</th><th>Roll no.</th><th>Year / section</th><th>Overall attendance</th><th>Subject performance · attendance / mid mark</th><th>Semester exam eligibility</th></tr></thead><tbody>{branchStudents.map(student=><tr key={student.id}><td><strong>{student.name}</strong></td><td>{student.id}</td><td>{student.year} · {student.section}</td><td><strong>{student.overall}%</strong><Status value={student.overall} threshold={threshold}/></td><td><div className="hod-subject-list">{subjects.map((subject,index)=>{const record=getSubjectRecord(student,subject,index);return <span key={subject.code}><b>{subject.name}</b> {record.attendance}% · {record.mark}/{record.outOf}</span>})}</div></td><td><span className={`status ${eligible(student)?"safe":"danger"}`}>{eligible(student)?"Eligible":"Not eligible"}</span><small className="table-sub">{eligible(student)?"Meets demo checks":"Attendance or marks below check"}</small></td></tr>)}</tbody></table>{branchStudents.length===0&&<div className="empty-state"><Users size={26}/><strong>No sample records for {hodYear}</strong><span>This demo includes sample student records for Cyber Security · 3rd Year.</span></div>}</div></div>
+      <div className="panel table-panel"><div className="panel-head"><div><h3>{branch} · {hodYear} student performance</h3><p>Attendance and subject-level mid marks from sample demo records.</p></div></div><div className="table-scroll"><table className="hod-performance-table"><thead><tr><th>Student</th><th>Roll no.</th><th>Year / section</th><th>Overall attendance</th><th>Subject performance · attendance / mid mark</th><th>Certificates</th><th>Semester exam eligibility</th></tr></thead><tbody>{branchStudents.map(student=><tr key={student.id}><td><strong>{student.name}</strong></td><td>{student.id}</td><td>{student.year} · {student.section}</td><td><strong>{student.overall}%</strong><Status value={student.overall} threshold={threshold}/></td><td><div className="hod-subject-list">{yearSubjects.map((subject,index)=>{const record=getSubjectRecord(student,subject,index);return <span key={subject.code}><b>{subject.name}</b> {record.attendance}% · {record.mark}/{record.outOf}</span>})}</div></td><td><strong>{studentCertificates(student).length}</strong><div className="hod-cert-list">{studentCertificates(student).length?studentCertificates(student).map(c=><small key={c.id}>{c.title} · {c.date}</small>):<small>No sample certificates</small>}</div></td><td><span className={`status ${eligible(student)?"safe":"danger"}`}>{eligible(student)?"Eligible":"Not eligible"}</span><small className="table-sub">{eligible(student)?"Meets demo checks":"Attendance or marks below check"}</small></td></tr>)}</tbody></table>{branchStudents.length===0&&<div className="empty-state"><Users size={26}/><strong>No sample records for {hodYear}</strong><span>Year-wise sample records are included for Cyber Security.</span></div>}</div></div>
       <div className="panel info-banner"><ShieldCheck size={20}/><div><strong>Demo eligibility rule</strong><p>A student is marked eligible when overall attendance meets the configured {threshold}% threshold and each subject mid mark is at least 12/30. Your institution's official rules should replace this sample rule.</p></div></div>
     </>;
   }
 
   function StudentTable({ title, list }) {
-    return <div className="panel table-panel"><div className="panel-head"><div><h3>{title || "Assigned students"}</h3><p>Attendance status and follow-up priority</p></div><button className="text-button" onClick={()=>setPage("people")}>View all →</button></div><div className="table-scroll"><table><thead><tr><th>Student</th><th>Roll number</th><th>Attendance</th><th>Status</th><th>Mentor</th></tr></thead><tbody>{list.map(s=><tr key={s.id}><td><div className="student-cell"><div className="tiny-avatar">{s.name.split(" ").map(x=>x[0]).join("").slice(0,2)}</div><strong>{s.name}</strong></div></td><td>{s.id}</td><td><strong>{s.overall}%</strong></td><td><Status value={s.overall} threshold={threshold}/></td><td>{s.mentor}</td></tr>)}</tbody></table>{list.length===0&&<div className="empty-state">No students in this list.</div>}</div></div>;
+    return <div className="panel table-panel"><div className="panel-head"><div><h3>{title || "Assigned students"}</h3><p>Attendance status and follow-up priority</p></div>{role==="mentor"&&<button className="text-button" onClick={()=>setPage("people")}>View all →</button>}</div><div className="table-scroll"><table><thead><tr><th>Student</th><th>Roll number</th><th>Attendance</th><th>Status</th><th>Mentor</th></tr></thead><tbody>{list.map(s=><tr key={s.id}><td><div className="student-cell"><div className="tiny-avatar">{s.name.split(" ").map(x=>x[0]).join("").slice(0,2)}</div><strong>{s.name}</strong></div></td><td>{s.id}</td><td><strong>{s.overall}%</strong></td><td><Status value={s.overall} threshold={threshold}/></td><td>{s.mentor}</td></tr>)}</tbody></table>{list.length===0&&<div className="empty-state">No students in this list.</div>}</div></div>;
   }
 
   function AttendancePage() {
@@ -368,10 +406,12 @@ export default function App() {
 
   function MidMarksPage() {
     const canPost = role === "faculty";
+    const taught = facultyRecords.filter(s => s.faculty === facultyName && s.branch === facultyBranch && s.year === facultyYear);
     return <>
-      <SectionTitle eyebrow="ASSESSMENT RECORDS" title="Mid-term marks" description={canPost ? "Review and post sample mid-term marks for your Cyber Security classes." : "View subject-wise mid-term marks and assessment status."} action={canPost&&<span className="soft-pill"><Pencil size={13}/> Faculty posting enabled</span>}/>
-      <div className="panel table-panel"><div className="panel-head"><div><h3>Subject marks</h3><p>Sample marks out of 30 · demo data</p></div></div><div className="table-scroll"><table><thead><tr><th>Subject</th><th>Code</th><th>Faculty</th><th>Mid mark</th><th>Percentage</th><th>Action</th></tr></thead><tbody>{subjects.map((s,i)=><tr key={s.code}><td><strong>{s.name}</strong></td><td>{s.code}</td><td>{s.faculty}</td><td><strong>{s.midMark} / {s.midOutOf}</strong></td><td>{pct(s.midMark,s.midOutOf)}%</td><td>{canPost?<button className="outline-button small" onClick={()=>setModal({type:"midmarks",index:i})}>Update mark</button>:<span className="muted">Published</span>}</td></tr>)}</tbody></table></div></div>
-      <div className="panel info-banner"><ShieldCheck size={20}/><div><strong>Review before publishing</strong><p>These are sample results. Faculty edits are held in this browser session and are not stored in a college records system.</p></div></div>
+      <SectionTitle eyebrow="FACULTY ASSESSMENT RECORDS" title="My subject mid marks" description={`Review and post ${facultyName}'s marks for the selected branch, subject and year.`} action={<span className="soft-pill"><Pencil size={13}/> Faculty: {facultyName}</span>}/>
+      <div className="timetable-scope panel"><div><label className="field-label">Branch</label><select value={facultyBranch} onChange={e=>setFacultyBranch(e.target.value)}>{["Cyber Security","Computer Science","IoT","AIML","ECE","Mechanical","Civil"].map(b=><option key={b}>{b}</option>)}</select></div><div><label className="field-label">Academic year</label><select value={facultyYear} onChange={e=>setFacultyYear(e.target.value)}>{["1st Year","2nd Year","3rd Year","4th Year"].map(y=><option key={y}>{y}</option>)}</select></div><div className="scope-note"><BookOpen size={17}/><span>{taught.length} assigned subject{taught.length===1?"":"s"} for {facultyBranch} · {facultyYear}</span></div></div>
+      <div className="panel table-panel"><div className="panel-head"><div><h3>{facultyBranch} · {facultyYear}</h3><p>Attendance and mid marks for subjects assigned to {facultyName}. Demo marks out of 30.</p></div></div><div className="table-scroll"><table><thead><tr><th>Subject</th><th>Code</th><th>Faculty</th><th>Attendance</th><th>Mid mark</th><th>Percentage</th><th>Action</th></tr></thead><tbody>{taught.map(s=><tr key={s.code}><td><strong>{s.name}</strong></td><td>{s.code}</td><td>{facultyName}</td><td>{pct(s.attended,s.conducted)}%</td><td><strong>{s.midMark} / {s.midOutOf}</strong></td><td>{pct(s.midMark,s.midOutOf)}%</td><td>{canPost?<button className="outline-button small" onClick={()=>setModal({type:"midmarks",code:s.code})}>Update mark</button>:<span className="muted">Published</span>}</td></tr>)}</tbody></table>{taught.length===0&&<div className="empty-state"><BookOpen size={25}/><strong>No assigned subjects in this selection</strong><span>Choose a branch and year where {facultyName} teaches.</span></div>}</div></div>
+      <div className="panel info-banner"><ShieldCheck size={20}/><div><strong>Demo assessment records</strong><p>Updates are held in this browser session only. Connect an authorized academic records service before using real marks.</p></div></div>
     </>;
   }
 
@@ -389,10 +429,10 @@ export default function App() {
     const canEdit = role==="faculty" || role==="hod";
     const scopedBranch = role === "hod" ? "Cyber Security" : facultyBranch;
     const scopedYear = role === "hod" ? hodYear : facultyYear;
-    const dayRows = timetable.filter(t=>t.day===selectedDay && t.branch===scopedBranch && t.year===scopedYear);
+    const dayRows = timetable.filter(t=>t.day===selectedDay && t.branch===scopedBranch && t.year===scopedYear && (role!=="faculty" || t.faculty===facultyName));
     return <>
-      <SectionTitle eyebrow="CLASS SCHEDULE" title={role==="faculty"?"My assigned classes":"Class timetable"} description={role==="faculty"?"See and manage your classes for the selected branch, year and day.":"View the latest weekly schedule and classroom details."} action={canEdit&&<button className="primary-button" onClick={()=>setModal({type:"timetable",index:null,entry:{day:selectedDay,branch:scopedBranch,year:scopedYear}})}><Plus size={16}/> Add period</button>}/>
-      {role==="faculty"&&<div className="timetable-scope panel"><div><label className="field-label">Branch</label><select value={facultyBranch} onChange={e=>setFacultyBranch(e.target.value)}>{["Cyber Security","Computer Science","IoT","AIML","ECE","Mechanical","Civil"].map(b=><option key={b}>{b}</option>)}</select></div><div><label className="field-label">Academic year</label><select value={facultyYear} onChange={e=>setFacultyYear(e.target.value)}>{["1st Year","2nd Year","3rd Year","4th Year"].map(y=><option key={y}>{y}</option>)}</select></div><div className="scope-note"><Users size={17}/><span>Showing your classes for <strong>{scopedBranch} · {scopedYear}</strong></span></div></div>}
+      <SectionTitle eyebrow="CLASS SCHEDULE" title={role==="faculty"?"My assigned classes":"Class timetable"} description={role==="faculty"?"See only your assigned classes for the selected branch, year and day.":"View the latest weekly schedule and classroom details."} action={canEdit&&<button className="primary-button" onClick={()=>setModal({type:"timetable",index:null,entry:{day:selectedDay,branch:scopedBranch,year:scopedYear}})}><Plus size={16}/> Add period</button>}/>
+      {role==="faculty"&&<div className="timetable-scope panel"><div><label className="field-label">Branch</label><select value={facultyBranch} onChange={e=>setFacultyBranch(e.target.value)}>{["Cyber Security","Computer Science","IoT","AIML","ECE","Mechanical","Civil"].map(b=><option key={b}>{b}</option>)}</select></div><div><label className="field-label">Academic year</label><select value={facultyYear} onChange={e=>setFacultyYear(e.target.value)}>{["1st Year","2nd Year","3rd Year","4th Year"].map(y=><option key={y}>{y}</option>)}</select></div><div className="scope-note"><Users size={17}/><span>Showing <strong>{facultyName}</strong> classes for {scopedBranch} · {scopedYear}</span></div></div>}
       <div className="day-tabs">{days.map(d=><button key={d} className={selectedDay===d?"selected":""} onClick={()=>setSelectedDay(d)}>{d.slice(0,3)}</button>)}</div>
       <div className="panel table-panel"><div className="panel-head"><div><h3>{selectedDay} · {scopedBranch} · {scopedYear}</h3><p>{dayRows.length} scheduled classes</p></div>{canEdit&&<span className="soft-pill"><Pencil size={13}/> Editable by authorized staff</span>}</div>
         {dayRows.length?dayRows.map((t,i)=><div className="timetable-row" key={i}><div className="time-block"><Clock3 size={15}/>{t.time}</div><div className="timetable-subject"><strong>{t.subject}</strong><small>{t.faculty} · {t.branch} · {t.year}</small></div><div className="room-tag">{t.room}</div>{canEdit&&<div className="row-actions"><button className="icon-button" onClick={()=>setModal({type:"timetable",index:timetable.indexOf(t),entry:t})}><Pencil size={15}/></button><button className="icon-button danger-icon" onClick={()=>{setTimetable(old=>old.filter(x=>x!==t));showToast("Period deleted in this demo.");}}><Trash2 size={15}/></button></div>}</div>):<div className="empty-state"><CalendarDays size={28}/><strong>No classes scheduled for this selection</strong><span>Choose a different day, branch or year, or add a timetable period.</span></div>}
@@ -402,10 +442,11 @@ export default function App() {
   }
 
   function CertificationsPage() {
+    const visibleCertificates = role === "student" ? certificates.filter(c => c.studentId === studentId) : certificates;
     return <>
       <SectionTitle eyebrow="ACHIEVEMENTS" title="My certifications" description="Keep your learning achievements organised in one place." action={<button className="primary-button" onClick={()=>setModal({type:"certificate"})}><UploadCloud size={16}/> Upload certificate</button>}/>
-      <div className="metric-grid"><Metric label="Uploaded certificates" value={certificates.length} note="In this browser session" icon={Award}/><Metric label="Pending review" value={certificates.filter(c=>c.status==="Pending review").length} note="Awaiting mentor review" icon={Clock3} tone="orange"/><Metric label="Verified" value={certificates.filter(c=>c.status==="Verified").length} note="Reviewed achievements" icon={ShieldCheck} tone="green"/><Metric label="Supported formats" value="PDF / Images" note="Certificate files" icon={FileText} tone="purple"/></div>
-      {certificates.length===0?<div className="panel empty-cert"><div className="empty-art"><Award size={32}/></div><h3>Your certificate portfolio starts here</h3><p>Upload course completion certificates, workshop achievements and other academic credentials.</p><button className="primary-button" onClick={()=>setModal({type:"certificate"})}><Plus size={16}/> Add your first certificate</button></div>:<><div className="sample-note"><Sparkles size={15}/> Sample student certificates are clearly marked; upload a real file to add an actual credential.</div><div className="certificate-grid">{certificates.map(c=><div className="certificate-card" key={c.id}><div className="certificate-preview"><Award size={34}/><span>{c.sample?"SAMPLE RECORD":"ACHIEVEMENT"}</span></div><div className="certificate-details"><strong>{c.title}</strong><small>{c.issuer} · {c.date}</small><span className={`status ${c.status==="Verified"?"safe":"warning"}`}>{c.status}</span>{c.url?<a href={c.url} target="_blank" rel="noreferrer">View file ↗</a>:<small>Demo entry · no certificate file attached</small>}</div></div>)}</div></>}
+      <div className="metric-grid"><Metric label="Uploaded certificates" value={visibleCertificates.length} note="In this browser session" icon={Award}/><Metric label="Pending review" value={visibleCertificates.filter(c=>c.status==="Pending review").length} note="Awaiting mentor review" icon={Clock3} tone="orange"/><Metric label="Verified" value={visibleCertificates.filter(c=>c.status==="Verified").length} note="Reviewed achievements" icon={ShieldCheck} tone="green"/><Metric label="Supported formats" value="PDF / Images" note="Certificate files" icon={FileText} tone="purple"/></div>
+      {visibleCertificates.length===0?<div className="panel empty-cert"><div className="empty-art"><Award size={32}/></div><h3>Your certificate portfolio starts here</h3><p>Upload course completion certificates, workshop achievements and other academic credentials.</p><button className="primary-button" onClick={()=>setModal({type:"certificate"})}><Plus size={16}/> Add your first certificate</button></div>:<><div className="sample-note"><Sparkles size={15}/> Sample student certificates are clearly marked; upload a real file to add an actual credential.</div><div className="certificate-grid">{visibleCertificates.map(c=><div className="certificate-card" key={c.id}><div className="certificate-preview"><Award size={34}/><span>{c.sample?"SAMPLE RECORD":"ACHIEVEMENT"}</span></div><div className="certificate-details"><strong>{c.title}</strong><small>{c.issuer} · {c.date}</small><span className={`status ${c.status==="Verified"?"safe":"warning"}`}>{c.status}</span>{c.url?<a href={c.url} target="_blank" rel="noreferrer">View file ↗</a>:<small>Demo entry · no certificate file attached</small>}</div></div>)}</div></>}
       <div className="info-banner panel"><ShieldCheck size={20}/><div><strong>Certificate privacy</strong><p>Your certificates should only be visible to you and authorized reviewers such as your assigned mentor or faculty.</p></div></div>
     </>;
   }
@@ -434,7 +475,7 @@ export default function App() {
   {modal?.type==="certificate"&&<CertificateModal onClose={()=>setModal(null)} onSave={addCertificate}/>}
   {modal?.type==="attendance"&&<AttendanceModal subjects={subjects} onClose={()=>setModal(null)} onSave={updateSubject}/>}
   {modal?.type==="live-session"&&<LiveSessionModal subjects={subjects} students={students} onClose={()=>setModal(null)} onSave={saveLiveSession}/>}
-  {modal?.type==="midmarks"&&<MidMarkModal subject={subjects[modal.index]} onClose={()=>setModal(null)} onSave={mark=>saveMidMark(modal.index,mark)}/>}
+  {modal?.type==="midmarks"&&<MidMarkModal subject={facultyRecords.find(s=>s.code===modal.code)} onClose={()=>setModal(null)} onSave={mark=>saveMidMark(modal.code,mark)}/>}
   </div>;
 }
 
