@@ -131,3 +131,32 @@ input::placeholder { color: #98a3b5; }
 .hod-scope,.timetable-scope{display:flex;align-items:end;gap:20px;padding:18px 20px;margin-bottom:18px}.hod-scope>div,.timetable-scope>div{display:grid;gap:7px;min-width:180px}.hod-scope strong{font-size:15px}.hod-scope small{color:var(--muted,#728096);font-size:12px}.timetable-scope .scope-note{display:flex;align-items:center;gap:9px;flex:1;color:var(--muted,#728096);font-size:13px}.hod-subject-list{display:flex;flex-wrap:wrap;gap:6px;min-width:300px}.hod-subject-list span{padding:5px 8px;border-radius:8px;background:#f1f5fb;color:#53627b;font-size:11px;white-space:nowrap}.hod-subject-list b{color:#25324a}.hod-performance-table td{vertical-align:top}.hod-performance-table td .status{display:inline-flex;margin-top:5px}.hod-performance-table .table-sub{display:block;max-width:170px}.hod-performance-table th:nth-child(5){min-width:350px}.hod-performance-table th:nth-child(6){min-width:185px}.timetable-scope select,.hod-scope select{min-height:39px;padding:8px 11px;border:1px solid #dfe6f0;border-radius:9px;background:#fff;color:#25324a}@media(max-width:700px){.hod-scope,.timetable-scope{align-items:stretch;flex-direction:column}.timetable-scope .scope-note{min-height:35px}}
 .hod-cert-list{display:grid;gap:4px;min-width:160px;margin-top:5px}.hod-cert-list small{font-size:10px;line-height:1.35;color:#63718a;white-space:normal}.hod-performance-table th:nth-child(6){min-width:190px}.hod-performance-table th:nth-child(7){min-width:175px}
 
+/* AlertIQ identity: crisp blue, blush pink, and polished white surfaces */
+:root { --brand-blue:#2367e8; --brand-deep:#153b91; --brand-pink:#ec63a8; --brand-lilac:#8d68f5; --brand-ice:#edf5ff; }
+body { background: radial-gradient(ellipse at 88% 2%, #fbe9f4 0, transparent 24%), radial-gradient(ellipse at 58% -10%, #e5efff 0, transparent 34%), #f6f8fd; }
+.brand { padding: 0 0 25px; }
+.brand-logo { display:block; width:100%; height:96px; object-fit:cover; object-position:center; border-radius:16px; background:#05091b; box-shadow:0 12px 28px #244a9b25, 0 0 0 1px #ffffff; animation: logo-float 6s ease-in-out infinite; }
+.nav-item.active { color:#2457c7; background:linear-gradient(105deg,#eaf2ff,#fff0f7); box-shadow:inset 3px 0 #3478ef, 0 6px 18px #5067c10d; }
+.nav-item.active svg { color:#e15b9c; }
+.primary-button { border-color:#3678ed; background:linear-gradient(115deg,#286dec,#625be9 62%,#e05a9d); box-shadow:0 8px 20px #496ce33b; }
+.eyebrow,.role-switcher>span:first-child { color:#346fe0; }
+.metric-card,.panel { transform-style:preserve-3d; transition:transform .28s cubic-bezier(.2,.8,.2,1), box-shadow .28s ease, border-color .28s ease; }
+.metric-card:hover,.panel:hover { transform:perspective(1000px) translateY(-3px) rotateX(.7deg); border-color:#d5ddfa; box-shadow:0 15px 34px #334f8915, 0 4px 14px #e967a20b; }
+.metric-card:nth-child(4n+2) .metric-icon { color:#d64e93; background:linear-gradient(135deg,#ffe9f3,#f2eaff); }
+.metric-card:nth-child(4n+3) .metric-icon { color:#356de2; background:linear-gradient(135deg,#e8f2ff,#ebeaff); }
+.metric-card:nth-child(4n+4) .metric-icon { color:#c7478a; background:#fff0f6; }
+.attendance-ring { filter:drop-shadow(0 9px 15px #5978d52a); }
+.subject-dot,.time-box,.notification-icon { background:linear-gradient(135deg,#edf4ff,#fff0f7); color:#4c64d5; }
+.progress-track>div { background:linear-gradient(90deg,#397dec,#9b69ec 70%,#ec6ba9); }
+.day-tabs button.selected { background:linear-gradient(110deg,#286dec,#6c5ee9 65%,#df5a9e); border-color:transparent; box-shadow:0 7px 16px #695dde35; }
+.help-card { background:linear-gradient(135deg,#edf4ff,#fff1f7 86%); border-color:#e8e3f2; }
+.help-icon,.branch-icon { color:#df5d9f; }
+.soft-pill { background:linear-gradient(100deg,#edf4ff,#fff0f7); color:#4e61bd; }
+.avatar,.mini-avatar,.tiny-avatar { background:linear-gradient(135deg,#e5f0ff,#ffeaf4); color:#425cbd; }
+.status.safe { background:#e4f7f1; }
+.status.warning { background:#fff4df; }
+.status.critical { background:#ffebf1; }
+.timetable-scope,.hod-scope { border-color:#e4e9f5; box-shadow:0 8px 24px #344b7b0a; }
+@keyframes logo-float { 0%,100% { transform:translateY(0) rotateX(0deg); } 50% { transform:translateY(-2px) rotateX(1.3deg); } }
+@media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important; transition-duration:.01ms!important; } }
+
